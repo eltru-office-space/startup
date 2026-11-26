@@ -183,7 +183,10 @@ def page(mode):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(p["title"])}</title>
 <meta name="description" content="{html.escape(p["desc"])}">
-<link rel="icon" href="{FAVICON}">
+<link rel="icon" type="image/png" href="{FAVICON}">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:image" content="https://startupfurniturenyc.com/img/og.png">
+<meta name="theme-color" content="#F5B800">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">

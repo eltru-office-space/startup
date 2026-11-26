@@ -2,8 +2,8 @@
 """Generates the three standing desk pages from one template."""
 import json, html, os
 
-LOGO = '<svg class="logo" viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#F5B800"/><rect x="11" y="16" width="42" height="7" rx="3.5" fill="#1d1500"/><rect x="16" y="23" width="6" height="26" rx="3" fill="#1d1500"/><rect x="42" y="23" width="6" height="26" rx="3" fill="#1d1500"/><path d="M32 47V32M25.5 38.5 32 32l6.5 6.5" fill="none" stroke="#1d1500" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-FAVICON = "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22%23F5B800%22/%3E%3Crect%20x%3D%2211%22%20y%3D%2216%22%20width%3D%2242%22%20height%3D%227%22%20rx%3D%223.5%22%20fill%3D%22%231d1500%22/%3E%3Crect%20x%3D%2216%22%20y%3D%2223%22%20width%3D%226%22%20height%3D%2226%22%20rx%3D%223%22%20fill%3D%22%231d1500%22/%3E%3Crect%20x%3D%2242%22%20y%3D%2223%22%20width%3D%226%22%20height%3D%2226%22%20rx%3D%223%22%20fill%3D%22%231d1500%22/%3E%3C/svg%3E"
+LOGO = '<img class="logo" src="img/logo-96.png" width="30" height="30" alt="">'
+FAVICON = "img/favicon-64.png"
 
 PH_SVG = '<svg viewBox="0 0 320 200" aria-hidden="true"><ellipse cx="160" cy="184" rx="110" ry="5" fill="#000" opacity=".1"/><rect x="70" y="176" width="34" height="8" rx="4" fill="#1d1d1f"/><rect x="216" y="176" width="34" height="8" rx="4" fill="#1d1d1f"/><rect x="82" y="72" width="10" height="106" rx="3" fill="#2b2b2e"/><rect x="228" y="72" width="10" height="106" rx="3" fill="#2b2b2e"/><rect x="50" y="56" width="220" height="14" rx="6" fill="#e9d2a6"/><rect x="58" y="70" width="204" height="8" rx="2" fill="#1d1d1f"/></svg>'
 
@@ -346,7 +346,10 @@ def page(mode):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(p["title"])}</title>
 <meta name="description" content="{html.escape(p["desc"])}">
-<link rel="icon" href="{FAVICON}">
+<link rel="icon" type="image/png" href="{FAVICON}">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:image" content="https://startupfurniturenyc.com/img/og.png">
+<meta name="theme-color" content="#F5B800">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">

@@ -7,6 +7,7 @@ def sec(pat):
     return m.group(0)
 
 head = old[:old.index('<header class="nav">')]
+head = re.sub(r'<link rel="icon"[^>]*>', '<link rel="icon" type="image/png" href="img/favicon-64.png">\n<link rel="apple-touch-icon" href="img/apple-touch-icon.png">\n<meta property="og:image" content="https://startupfurniturenyc.com/img/og.png">\n<meta name="theme-color" content="#F5B800">', head, count=1)
 head = head.replace('<title>Startup Furniture NYC</title>', '<title>Startup Furniture NYC | Office furniture for NYC startups</title>')
 stage = sec(r'<section class="stage".*?</section>')
 teams = sec(r'<section class="section band-grey" id="teams">.*?</section>').replace('href="#quote"', 'href="contact.html#form"')
@@ -26,6 +27,7 @@ modes = hero[m0:m1]
 modes = re.sub(r'<a class="mode rv"[^>]*>', '<article class="mode rv"><i class="sheen" aria-hidden="true"></i>', modes)
 modes = modes.replace('</a>', '</article>')
 modes = re.sub(r'<span class="go">[^<]*</span>', '', modes)
+modes = modes + '\n      <div class="mpills" role="tablist" aria-label="Buy new, pre-owned or rent"><button type="button" role="tab" aria-selected="true">New</button><button type="button" role="tab" aria-selected="false">Pre-owned</button><button type="button" role="tab" aria-selected="false">Rental</button></div>\n      '
 hero = hero[:m0] + modes + hero[m1:]
 hero = hero.replace('Sit-stand desks and open benching. Buy new, buy pre-owned, or rent.', 'Designed for startups.')
 hero = hero.replace('href="#quote" data-interest="', 'href="contact.html?interest=').replace('"><span class="mimg">','#form"><span class="mimg">')
@@ -137,6 +139,33 @@ js = r'''<script>
   }
 
   var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    /* mobile hero card cycle */
+  (function () {
+    var wrap = document.querySelector('.modes'); if (!wrap) return;
+    var cards = wrap.querySelectorAll('.mode'), pills = document.querySelectorAll('.mpills button'), box = document.querySelector('.mpills');
+    var mq = window.matchMedia('(max-width: 760px)'), cur = 0, t, still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var prevT;
+    function show(i) {
+      var old = cur;
+      cur = (i + cards.length) % cards.length;
+      if (old !== cur) {
+        cards.forEach(function (c) { c.classList.remove('prev'); });
+        cards[old].classList.add('prev');
+        clearTimeout(prevT); prevT = setTimeout(function () { cards[old].classList.remove('prev'); }, 1400);
+      }
+      cards.forEach(function (c, n) { c.classList.toggle('on', n === cur); });
+      pills.forEach(function (p, n) { p.setAttribute('aria-selected', n === cur ? 'true' : 'false'); });
+      box.style.setProperty('--i', cur);
+      void box.offsetWidth; clearTimeout(t);
+      if (mq.matches && !still) t = setTimeout(function () { show(cur + 1); }, 5400);
+    }
+    pills.forEach(function (p, n) { p.addEventListener('click', function () { show(n); }); });
+    var x0 = null;
+    wrap.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    wrap.addEventListener('touchend', function (e) { if (x0 === null) return; var d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 40) show(cur + (d < 0 ? 1 : -1)); x0 = null; });
+    if (still) box.classList.add('still');
+    show(0);
+  })();
   document.querySelectorAll('.mode').forEach(function (m) {
     if (reduce) return;
     m.addEventListener('pointermove', function (e) {

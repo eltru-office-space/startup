@@ -1,7 +1,7 @@
 import re, json
 from build import make_nav, FOOT, EMAIL
 idx = open('index.html').read()
-fav = re.search(r'<link rel="icon"[^>]*>', idx).group(0)
+fav = '<link rel="icon" type="image/png" href="img/favicon-64.png">\n<link rel="apple-touch-icon" href="img/apple-touch-icon.png">\n<meta property="og:image" content="https://startupfurniturenyc.com/img/og.png">\n<meta name="theme-color" content="#F5B800">'
 
 def head(title, desc, extra=''):
     return f'''<!DOCTYPE html>

@@ -37,7 +37,7 @@ FAQ = {
     'new': [
         ('How tall and short does it go?', 'The desk moves from 28.5 to 46.5 in. That suits people about 5 ft 7 in to 6 ft 1 in. Shorter people can add a footrest or keyboard tray. Use the height tool on this page to check your team.'),
         ('How much weight can it hold?', 'The weight rating is 220 lb. That covers monitors, arms, a laptop and everyday items on the desk.'),
-        ('What sizes are there?', 'Three sizes: 48, 60 and 72 in wide, all 30 in deep. The top is oak and the legs are silver.'),
+        ('What sizes are there?', 'Three sizes: 48, 60 and 72 in wide, all 30 in deep. The top comes in Aspen, white, grey, walnut or espresso, and the legs are silver.'),
         ('Do you deliver and install?', 'Yes. Our team delivers and installs across New York City and the tristate area.'),
         ('Can I mix new desks with rented ones?', 'Yes. Many teams buy the desks they will keep and rent extra seats. Tell us your numbers and we will plan it with you.'),
         ('Can you plan my layout?', 'Yes. Ask for a free space plan and we send one within 24 hours.'),
@@ -106,10 +106,10 @@ FOOT = '''<footer>
 def gallery(mode):
     if mode == 'new':
         imgs = [
-            ('desk-a.jpg', 'PLEAT standing desk with oak top and silver legs at sitting height'),
-            ('desk-b.jpg', 'PLEAT standing desk with oak top and silver legs raised to standing height'),
+            ('desk-a.jpg', 'PLEAT standing desk with an Aspen top and silver legs at sitting height'),
+            ('desk-b.jpg', 'PLEAT standing desk with an Aspen top and silver legs raised to standing height'),
             ('desk-side.jpg', 'Side view of the standing desk showing the two-stage leg'),
-            ('desk-detail.jpg', 'Close-up of the oak top edge and the memory handset'),
+            ('desk-detail.jpg', 'Close-up of the Aspen top edge and the memory handset'),
         ]
         if os.path.exists('img/pleat-room.jpg'):
             imgs.append(('pleat-room.jpg', 'Person working standing at the PLEAT desk with a laptop and monitor'))
@@ -144,6 +144,14 @@ def panel(mode):
       <button type="button" class="opt" role="radio" aria-checked="false" data-v="48" data-price="575"><b>48 in</b><span>$575</span></button>
       <button type="button" class="opt" role="radio" aria-checked="true" data-v="60" data-price="600"><b>60 in</b><span>$600</span></button>
       <button type="button" class="opt" role="radio" aria-checked="false" data-v="72" data-price="625"><b>72 in</b><span>$625</span></button>
+    </div></div>
+  <div class="grp"><div class="lab">Top <span id="topLab">Aspen</span></div>
+    <div class="sws" id="tops" role="radiogroup" aria-label="Top color">
+      <button type="button" class="sw" role="radio" aria-checked="true" aria-label="Aspen" title="Aspen" data-v="Aspen" data-img="img/desk-a.jpg" style="background:linear-gradient(135deg,#dcb987,#c49a63)"></button>
+      <button type="button" class="sw" role="radio" aria-checked="false" aria-label="White" title="White" data-v="White" data-img="img/desk-white.jpg" style="background:#f0eee8"></button>
+      <button type="button" class="sw" role="radio" aria-checked="false" aria-label="Grey" title="Grey" data-v="Grey" data-img="img/desk-grey.jpg" style="background:#8b8986"></button>
+      <button type="button" class="sw" role="radio" aria-checked="false" aria-label="Walnut" title="Walnut" data-v="Walnut" data-img="img/desk-walnut.jpg" style="background:linear-gradient(135deg,#9a6a45,#7d5232)"></button>
+      <button type="button" class="sw" role="radio" aria-checked="false" aria-label="Espresso" title="Espresso" data-v="Espresso" data-img="img/desk-espresso.jpg" style="background:linear-gradient(135deg,#55392f,#3d2822)"></button>
     </div></div>
   <div class="buyrow">
     <div class="qtyrow"><div class="qty"><button type="button" id="qMinus" aria-label="Fewer desks">&minus;</button><output id="qOut" aria-live="polite">1</output><button type="button" id="qPlus" aria-label="More desks">+</button></div><p class="total" id="total"></p></div>
@@ -190,7 +198,7 @@ def compare(mode):
         ('Height range', ['28.5 to 46.5 in', '25.5 to 52 in', '25.5 to 52 in']),
         ('Handset', ['Programmable memory', 'Up and down buttons', 'Up and down buttons']),
         ('Weight rating', ['220 lb', '195 lb, including the top', '195 lb, including the top']),
-        ('Choice', ['3 sizes, oak top, silver legs', '3 sizes, white top, silver frame', '3 sizes, white top, silver frame']),
+        ('Choice', ['3 sizes, 5 top colors, silver legs', '3 sizes, white top, silver frame', '3 sizes, white top, silver frame']),
         ('Best for', ['Desks you will keep for years', 'Stretching the budget', 'Seats that may change']),
         ('Delivery and install', ['By our team', 'By our team', 'By our team']),
     ]
@@ -259,7 +267,7 @@ def fit_section():
 
 def specs(mode):
     if mode == 'new':
-        rows = [('Frame', 'Two-stage legs, two motors'), ('Height range', '28.5 to 46.5 in, with top'), ('Weight rating', '220 lb'), ('Handset', 'Programmable memory'), ('Widths', '48, 60 and 72 in'), ('Depth', '30 in'), ('Top and legs', 'Oak top, silver legs'), ('Feet', 'Adjustable glides')]
+        rows = [('Frame', 'Two-stage legs, two motors'), ('Height range', '28.5 to 46.5 in, with top'), ('Weight rating', '220 lb'), ('Handset', 'Programmable memory'), ('Widths', '48, 60 and 72 in'), ('Depth', '30 in'), ('Top and legs', 'Aspen, white, grey, walnut or espresso top, silver legs'), ('Feet', 'Adjustable glides')]
     else:
         rows = [('Model', 'Steelcase Series 5, electric height-adjustable'), ('Height range', '25.5 to 52 in'), ('Weight rating', '195 lb, including the top'), ('Widths', '48, 60 and 72 in'), ('Depth', '30 in'), ('Handset', 'Up and down buttons'), ('Finish', 'White top, silver frame'), ('Condition', 'Like new')]
     dl = ''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in rows)

@@ -139,7 +139,18 @@
     sel.ped = !sel.ped; pedBtn.setAttribute('aria-pressed', sel.ped ? 'true' : 'false');
     if (slides.length > 1 && $('#posSeg')) show(SC ? (sel.ped ? 1 : 0) : (sel.ped ? 0 : 1)); refresh();
   });
-  if ($('#legs')) { radios($('#legs'), 'leg'); radios($('#tops'), 'top'); } else if (MODE === 'new') { sel.leg = 'Silver'; sel.top = 'Oak'; }
+  if ($('#legs')) { radios($('#legs'), 'leg'); radios($('#tops'), 'top'); } else if (MODE === 'new') {
+    sel.leg = 'Silver'; sel.top = 'Aspen';
+    var tg = $('#tops');
+    if (tg) {
+      $$('[data-img]', tg).forEach(function (el) { var im = new Image(); im.src = el.dataset.img; });
+      radios(tg, 'top', function (el) {
+        if (slides[0]) slides[0].src = el.dataset.img;
+        if (thumbs[0]) { var ti = thumbs[0].querySelector('img'); if (ti) ti.src = el.dataset.img; }
+        show(0);
+      });
+    }
+  }
   shown = unit(); if (qOut) qOut.textContent = qty;
   if ($('#qMinus')) {
     $('#qMinus').addEventListener('click', function () { qty = Math.max(1, qty - 1); qOut.textContent = qty; upd(); });
